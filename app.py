@@ -26,6 +26,7 @@ st.set_page_config(
 @st.cache_resource
 def download_nltk_data():
     nltk.download("punkt")
+    nltk.download("punkt_tab")
     nltk.download("stopwords")
     nltk.download("wordnet")
     nltk.download("omw-1.4")
@@ -63,7 +64,7 @@ def process_text(text):
     stop_words = set(stopwords.words("english")) - {"not", "no", "never"}
     lemmatizer = WordNetLemmatizer()
 
-    tokens = nltk.word_tokenize(text)
+    tokens = text.split()
     processed_words = []
 
     for word in tokens:
