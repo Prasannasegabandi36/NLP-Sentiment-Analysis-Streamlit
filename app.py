@@ -72,7 +72,29 @@ def process_text(text):
             processed_words.append(lemmatizer.lemmatize(word))
 
     return " ".join(processed_words)
+def simple_sentiment_correction(text, sentiment):
+    text = text.lower()
 
+    negative_words = [
+        "worst", "bad", "waste", "poor", "terrible", "horrible",
+        "awful", "useless", "broken", "hate", "disappointed",
+        "not good", "not satisfied", "refund"
+    ]
+
+    positive_words = [
+        "good", "great", "excellent", "amazing", "best",
+        "love", "useful", "perfect", "happy", "satisfied"
+    ]
+
+    for word in negative_words:
+        if word in text:
+            return "Negative"
+
+    for word in positive_words:
+        if word in text:
+            return "Positive"
+
+    return sentiment
 def predict_sentiment(text):
     cleaned = clean_text(text)
     processed = process_text(cleaned)
@@ -80,6 +102,7 @@ def predict_sentiment(text):
 
     prediction = model.predict(vectorized)[0]
     sentiment = encoder.inverse_transform([prediction])[0]
+    sentiment = simple_sentiment_correction(text, sentiment)
 
     confidence = None
     probabilities = None
